@@ -1,0 +1,437 @@
+Here's the final version — all three flags removed and the footer cleaned up. Copy and push.
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salesforce Sale Build — Rep Guide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+background:linear-gradient(135deg,#06271c 0%,#0c3a2b 45%,#08301f 100%);
+background-attachment:fixed;color:#1a2b22;line-height:1.55;padding:0 0 60px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{text-align:center;padding:34px 16px 22px;color:#fff}
+header .kicker{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:#5eead4;font-weight:700;margin-bottom:10px}
+header h1{font-size:1.95rem;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-bottom:8px}
+header p{color:#bfe6d8;font-size:.95rem;max-width:620px;margin:0 auto;font-style:italic}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 26px}
+.navbtn{background:rgba(255,255,255,.07);border:1px solid rgba(94,234,212,.28);color:#dff3ec;
+padding:13px 10px;border-radius:11px;font-size:.85rem;font-weight:600;cursor:pointer;
+text-align:center;transition:.18s;line-height:1.25}
+.navbtn:hover{background:rgba(94,234,212,.16);border-color:#5eead4}
+.navbtn.on{background:linear-gradient(135deg,#14b8a6,#0d9488);border-color:#5eead4;color:#fff;
+box-shadow:0 6px 18px rgba(20,184,166,.35)}
+.navbtn .n{display:block;font-size:1.15rem;font-weight:800;margin-bottom:2px}
+.sec{display:none;animation:fade .3s ease}
+.sec.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec>h2{color:#fff;font-size:1.5rem;font-weight:800;margin-bottom:4px;letter-spacing:-.01em}
+.sec>.sub{color:#a7d9c9;font-size:.94rem;margin-bottom:20px}
+.card{background:#fff;border-radius:14px;border-left:6px solid #14b8a6;
+padding:22px 24px;margin-bottom:18px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.card h3{font-size:1.12rem;font-weight:800;color:#0c3a2b;margin-bottom:4px}
+.card .h3sub{color:#5b7066;font-size:.86rem;margin-bottom:14px}
+.step{display:flex;gap:14px;align-items:flex-start;margin:11px 0}
+.step .num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;
+background:linear-gradient(135deg,#14b8a6,#0d9488);color:#fff;font-weight:800;font-size:.9rem;
+display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(13,148,136,.4)}
+.step .body{padding-top:3px;flex:1}
+.step .body b{color:#0c3a2b}
+.box{border-radius:11px;padding:14px 16px 14px 18px;margin:14px 0}
+.box .label{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
+.box p{font-size:.93rem}
+.box p+p{margin-top:8px}
+.watchout{background:#fff5ec;border-left:6px solid #f97316}
+.watchout .label{color:#c2410c}
+.checkpoint{background:linear-gradient(135deg,#0c3a2b,#11503a);border-left:6px solid #5eead4;color:#eafff7}
+.checkpoint .label{color:#5eead4}
+.protip{background:#e9fbf3;border-left:6px solid #10b981}
+.protip .label{color:#047857}
+.why{background:#eef2f6;border-left:6px solid #64748b}
+.why .label{color:#475569}
+.script{background:#fffdf5;border:1px dashed #d6c89a;border-left:6px solid #eab308;
+font-style:italic;color:#5c4f1f;padding:13px 16px;margin:13px 0;border-radius:9px;font-size:.93rem}
+.checklist{background:linear-gradient(135deg,#0c3a2b,#0a3325);border-radius:14px;
+padding:22px 24px;margin-top:22px;color:#eafff7;border:1px solid rgba(94,234,212,.3)}
+.checklist h3{color:#5eead4;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+font-weight:800;margin-bottom:14px}
+.checklist ol{list-style:none;counter-reset:c}
+.checklist li{counter-increment:c;position:relative;padding:7px 0 7px 38px;font-size:.92rem;
+border-bottom:1px solid rgba(255,255,255,.08)}
+.checklist li:last-child{border-bottom:none}
+.checklist li::before{content:counter(c);position:absolute;left:0;top:6px;width:24px;height:24px;
+border-radius:50%;background:rgba(94,234,212,.16);color:#5eead4;font-weight:800;font-size:.78rem;
+display:flex;align-items:center;justify-content:center}
+.checklist li b{color:#fff}
+.footer{text-align:center;color:#8fc7b5;font-size:.82rem;margin-top:30px;padding:0 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="kicker">Field Training &middot; Sales Rep Edition</div>
+<h1>Salesforce Sale Build</h1>
+<p>Handshake first, then the iPad. Build it the same way every time &mdash; the order does the work for you.</p>
+</header>
+<nav>
+<button class="navbtn on" onclick="go('s1',this)"><span class="n">1</span>The Sale Build</button>
+<button class="navbtn" onclick="go('s2',this)"><span class="n">2</span>Payments</button>
+<button class="navbtn" onclick="go('s3',this)"><span class="n">3</span>Sales Completion</button>
+<button class="navbtn" onclick="go('s4',this)"><span class="n">4</span>The Contract</button>
+<button class="navbtn" onclick="go('s5',this)"><span class="n">5</span>After the Sale</button>
+</nav>
+<section id="s1" class="sec active">
+<h2>Part 1 &mdash; The Sale Build</h2>
+<div class="sub">From the handshake to a synced quote.</div>
+
+<div class="card">
+<h3>1. Open the system only after the handshake</h3>
+<div class="step"><div class="num">1</div><div class="body">Run your full sales process exactly as you do today: warm-up, inspection, company store, product, demo, pre-close, close.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Shake hands on the deal <b>first</b>.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Only now open Salesforce and start the quote.</div></div>
+<div class="box why"><div class="label">Why this matters</div><p>The quote build takes time, especially your first few. If you open the system during the pitch, you stop selling and start order-taking &mdash; a quote for a partial, a quote for filter-only, a quote for gutters. You become a cashier. Nothing about the sale changes. The system opens <b>after</b> the handshake, never during the pitch.</p></div>
+</div>
+
+<div class="card">
+<h3>2. Create and title the quote</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>New Quote</b>.</div></div>
+<div class="step"><div class="num">2</div><div class="body">In the title field, type what the job is &mdash; e.g. <b>Whole Home Filter and Gutter</b>.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Tap <b>Next</b> at the bottom. The quote-building screen opens.</div></div>
+<div class="box protip"><div class="label">Pro tip</div><p>The title only matters if you end up with more than one quote &mdash; like a scope change to a partial after the handshake. Name the second one differently so you can tell them apart.</p></div>
+</div>
+
+<div class="card">
+<h3>3. Select your bundles</h3>
+<div class="step"><div class="num">1</div><div class="body">Everything lives inside <b>bundles</b>: the <b>Leaf Filter</b> bundle and the <b>Gutter / Soffit / Fascia</b> bundle.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Check the bundle(s) the job needs.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Tap the <b>drop down</b>, then <b>Select</b>, to start building line items.</div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; down spouts hide in the Gutter bundle</div><p>Selling a filter-only job but adding even one down spout? You still have to check the <b>Gutter</b> bundle, or the down spout has nowhere to live. When in doubt, check it.</p></div>
+</div>
+
+<div class="card">
+<h3>4. Attributes first &mdash; always</h3>
+<div class="step"><div class="num">1</div><div class="body">On the bundle page, jump to <b>Attributes</b> <i>before</i> Features.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Complete every required field (marked with <b>red lines</b>) &mdash; you can't progress without them: roof access, harness access, tile roof, 40-foot ladder, versa colors.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Select the <b>color</b> here.</div></div>
+<div class="step"><div class="num">4</div><div class="body">Select the <b>areas</b> being installed on.</div></div>
+<div class="box protip"><div class="label">Pro tip</div><p>Picking color in Attributes means you don't set it per story in Features. Fewer clicks, less time.</p></div>
+</div>
+
+<div class="card">
+<h3>5. The Notes function &mdash; use it heavily</h3>
+<div class="step"><div class="num">1</div><div class="body">Still in Attributes, enter your <b>Notes</b> for this bundle.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Notes are <b>separated by bundle</b> &mdash; filter notes on the filter bundle, gutter notes on the gutter bundle.</div></div>
+<div class="step"><div class="num">3</div><div class="body">At minimum, every job needs <b>sizes and colors</b>. Example: <b>Whole home, leaf filter, white.</b></div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; the DocuSign contract is generic</div><p>It auto-fills standard scope language but does <b>not</b> carry colors, sizes, or partial-install details on its own. If it isn't in the notes, it isn't on the contract.</p></div>
+<div class="box why"><div class="label">Why this matters &mdash; partials &amp; CSR-only</div><p>This is where you protect the company legally. For a partial or Clean Steel Reinforce-only job, write it out in plain sentences, e.g.: <i>"The above is a partial installation. We are only installing on the front side of the home, on the gutters specifically labeled on the order form given to the customer. Customer is aware we are not installing on the entire home &mdash; only these areas."</i> Never write anything you can't legally, morally, and ethically stand behind.</p></div>
+</div>
+
+<div class="card">
+<h3>6. Build your line items (Features)</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>Features</b>.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Pick your style line items &mdash; fascia style, half round, K style, versa max. Versa max versions are labeled (metal roof, 15-inch, 8-inch), so no guessing.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Enter footage by story. Example 6-inch K style: 1st story <b>100 ft</b> (color already set); 2nd story &mdash; <b>check the 2nd-story box</b>, then <b>50 ft</b>.</div></div>
+<div class="step"><div class="num">4</div><div class="body">Add corners as needed (e.g. 3 inside, 3 outside).</div></div>
+<div class="step"><div class="num">5</div><div class="body">Add extra labor under <b>Miscellaneous</b> (e.g. 1 hour labor for a 2nd story in CA). Leaf filter removal/reinstall lives there too.</div></div>
+<div class="box protip"><div class="label">Pro tip &mdash; split colors</div><p>You can change color by story, but there's no price difference between colors. For a front-bronze / back-white house, leave one color and write the split in your <b>Notes</b>.</p></div>
+</div>
+
+<div class="card">
+<h3>7. Switch bundles &amp; verify nothing dropped</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap the <b>hamburger</b> button to open the bundle page.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Jump to the <b>Gutter</b> bundle.</div></div>
+<div class="step"><div class="num">3</div><div class="body"><b>Attributes first</b> again: gutter color, <b>Max Gutter Run</b> (longest single run, e.g. 30 ft), house area.</div></div>
+<div class="step"><div class="num">4</div><div class="body">Enter <b>gutter-only notes</b> (e.g. <b>6 inch K style gutters and 3x4 downspouts, white</b>).</div></div>
+<div class="step"><div class="num">5</div><div class="body">Tap <b>Features</b> and build: K style 6 inch &mdash; 100 ft, 50 ft (no corners here; they're on the filter side at no charge).</div></div>
+<div class="step"><div class="num">6</div><div class="body">Add down spouts from <b>Gutter Accessories A</b> (e.g. 3x4, 40 ft downspout, 12 elbows). Flex bounce &amp; critter gates are here too.</div></div>
+<div class="step"><div class="num">7</div><div class="body">Add <b>Remove Existing Gutter</b> where you pay installers on it (e.g. 150 ft).</div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; Clean Steel Reinforce hides in the Gutter bundle</div><p>When you pick CSR, the contract populates as if you're <b>replacing</b> the gutters. State clearly in the notes that this is <b>CSR only</b> so nobody is misled.</p></div>
+<div class="box protip"><div class="label">Pro tip &mdash; where the rest hides</div><p>Miscellaneous = extra labor + outside vendor charges. Gutter Accessories B = rare/weird stuff. Roofline accessories = fascia and soffit.</p></div>
+<div class="box checkpoint"><div class="label">Checkpoint &mdash; verify before you save</div><p>1) Confirm gutter counts (e.g. 150 ft gutter, 40 ft downspout, 12 elbows). 2) Hamburger &rarr; flip back to <b>Leaf Filter</b> &rarr; confirm those line items are still there. 3) Flip back to Gutter.</p></div>
+</div>
+
+<div class="card">
+<h3>8. Save correctly</h3>
+<div class="step"><div class="num">1</div><div class="body">Top right &rarr; <b>drop-down arrow</b> &rarr; <b>Save</b>.</div></div>
+<div class="box watchout"><div class="label">Watch out</div><p>There is <b>no Quick Save</b> in this section. On the build page you select <b>Save</b>. Quick Save comes later, on the Pricing page.</p></div>
+</div>
+
+<div class="card">
+<h3>9. The Pricing page &mdash; save first, leave four fields alone</h3>
+<div class="step"><div class="num">1</div><div class="body">The moment you land on Pricing, tap <b>Standard</b> and review line items + aggregate dollar charges (e.g. 3 corners shows $90).</div></div>
+<div class="step"><div class="num">2</div><div class="body">Go to the <b>drop-down, top right</b> &rarr; <b>Quick Save</b> &mdash; before you enter anything else. The red warning says to save before incentives or tapping back.</div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; never touch these four fields</div><p><b>Expected payment plan</b> &mdash; blank. <b>Down payment amount</b> &mdash; blank (entered later, a different way). <b>Percentage incentive</b> &mdash; blank. <b>Dollar incentive</b> &mdash; blank. Don't bend the deal to fit these boxes; you already know your numbers.</p></div>
+</div>
+
+<div class="card">
+<h3>10. Enter the real sold price the right way</h3>
+<div class="step"><div class="num">1</div><div class="body">In the incentive <b>price</b> field, type the <b>actual price you sold it for</b> (e.g. 12000). You can sell above retail.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Tap <b>Final Incentive &rarr; Incentive One</b>.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Top right &rarr; <b>Quick Save</b> again to lock it.</div></div>
+<div class="box protip"><div class="label">Pro tip</div><p>Ignore the discount % the system calculates. The only number that matters is the price you entered. Never use Incentive 2 or 3.</p></div>
+</div>
+
+<div class="card">
+<h3>11. Verify the contract amount</h3>
+<div class="step"><div class="num">1</div><div class="body">Drop-down, right &rarr; <b>Save &amp; Close</b>.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Confirm <b>Contract Amount</b> equals your sold price ($12,000).</div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; wrong number means you missed Final Incentive</div><p>If it shows the retail price, you skipped <b>Final Incentive &rarr; Incentive One</b>. Fix: tap <b>Edit Products</b> &rarr; back on Pricing &rarr; scroll to bottom &rarr; tap <b>Final Incentive One</b>.</p></div>
+</div>
+
+<div class="card">
+<h3>12. Calculate Tax &mdash; every time, even at $0</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>Calculate Tax</b>. It runs through a third-party verifier, <b>Avalara</b>.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Confirm the <b>green check mark</b> appears.</div></div>
+<div class="box watchout"><div class="label">Watch out</div><p>You <b>cannot</b> reach 100% without this &mdash; even in a no-tax state where it returns $0. If it doesn't turn green, pull down and swipe to refresh.</p></div>
+</div>
+
+<div class="card">
+<h3>13. Sync Quote &mdash; the most important button</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>Sync Quote</b>. This makes the quote primary and syncs it to the opportunity.</div></div>
+<div class="step"><div class="num">2</div><div class="body">A white page opens with a <b>Save</b> button top right &rarr; tap <b>Save</b>.</div></div>
+<div class="box why"><div class="label">Why this matters</div><p>The product holds many quotes and syncs the right one. You're building one &mdash; but you still must sync it, or nothing flows to the opportunity or contract.</p></div>
+<div class="box watchout"><div class="label">Watch out &mdash; "insufficient access rights on object ID"</div><p>You aren't set as the opportunity owner / rep. (A self-gen quirk &mdash; you won't see it on real field leads.) Fix: back out to the opportunity &rarr; <b>Opportunity Team</b> &rarr; <b>Add Members</b> &rarr; add yourself as Sales rep &rarr; save &rarr; re-sync.</p></div>
+</div>
+
+<div class="checklist">
+<h3>Part 1 &mdash; Quick Reference</h3>
+<ol>
+<li>Shake hands, <b>then</b> open Salesforce.</li>
+<li>New Quote &rarr; title it &rarr; Next.</li>
+<li>Check the bundle(s) &mdash; Gutter bundle too if there's any downspout.</li>
+<li>Drop down &rarr; Select.</li>
+<li><b>Attributes first</b> &rarr; required red fields &rarr; color &rarr; areas.</li>
+<li>Notes (sizes + colors minimum; spell out partials / CSR-only).</li>
+<li>Features &rarr; build by story (check the 2nd-story box).</li>
+<li>Hamburger &rarr; next bundle &rarr; Attributes first &rarr; Notes &rarr; Features.</li>
+<li>Verify both bundles' line items.</li>
+<li>Drop-down &rarr; <b>Save</b> (no Quick Save here).</li>
+<li>Pricing &rarr; <b>Standard</b> &rarr; review &rarr; <b>Quick Save</b> first.</li>
+<li>Leave 4 fields blank &rarr; sold price &rarr; <b>Final Incentive &rarr; Incentive One</b> &rarr; Quick Save.</li>
+<li><b>Save &amp; Close</b> &rarr; confirm Contract Amount = sold price.</li>
+<li><b>Calculate Tax</b> &rarr; green check.</li>
+<li><b>Sync Quote</b> &rarr; Save.</li>
+</ol>
+</div>
+</section>
+<section id="s2" class="sec">
+<h2>Part 2 &mdash; Payments</h2>
+<div class="sub">Payments do NOT go on the Pricing page. Enter them on the opportunity so they flow to the contract.</div>
+
+<div class="card">
+<h3>The one rule that explains everything</h3>
+<div class="step"><div class="num">1</div><div class="body">From the quote, tap the hyperlink back to the <b>opportunity</b>.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Open the <b>Related</b> tab &rarr; <b>One Leaf Transactions</b>.</div></div>
+<div class="box why"><div class="label">Why this matters</div><p>Whatever sits in <b>One Leaf Transactions</b> is what flows to the contract. Your install team needs it to know how the job is paid, and the customer needs it on what they sign.</p>
+<p><b>Check</b> payments land here naturally. <b>Versatile</b> financing, once approved with an auth number, lands here too. <b>Credit cards do NOT</b> &mdash; they run through <b>Offia Conversations</b>, which the contract doesn't pull from. So a card needs one extra step.</p></div>
+</div>
+
+<div class="card">
+<h3>A. Down payment by check</h3>
+<div class="step"><div class="num">1</div><div class="body">Choose <b>Check</b>.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Enter the amount (e.g. 1000).</div></div>
+<div class="step"><div class="num">3</div><div class="body"><b>Check the "down payment" box.</b></div></div>
+<div class="step"><div class="num">4</div><div class="body">Tap <b>Save</b>. It creates a $1,000 down-payment check record.</div></div>
+<div class="step"><div class="num">5</div><div class="body">Refresh <b>Related &rarr; One Leaf Transactions</b> to confirm (customer name, amount, method).</div></div>
+</div>
+
+<div class="card">
+<h3>B. Balance by check, due on completion</h3>
+<div class="step"><div class="num">1</div><div class="body">Choose <b>Check</b>.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Enter the amount (e.g. 5000).</div></div>
+<div class="step"><div class="num">3</div><div class="body"><b>Do NOT check the down-payment box</b> (due on completion).</div></div>
+<div class="step"><div class="num">4</div><div class="body">Tap <b>Save</b>.</div></div>
+</div>
+
+<div class="card">
+<h3>C. Credit card (the extra step)</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>Send Payment Link</b> &rarr; choose <b>text</b> or <b>email</b> (pulls from the opportunity's contact info).</div></div>
+<div class="step"><div class="num">2</div><div class="body">For an upon-completion card you'll only have the <b>down payment</b> option. In a capped state like CA you can't run the full balance, so leave it at <b>$0</b> &mdash; customer gets a clean link, adds a card, taps <b>Authorize</b>, and is <b>not charged until the job is complete</b>.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Add a <b>job description</b> (e.g. Filter and gutters). Leave instructions blank. Send.</div></div>
+<div class="box protip"><div class="label">Pro tip</div><p>Want skin in the game? You can enter a down-payment amount on the card (e.g. $1,000) and it processes immediately.</p></div>
+<div class="box watchout"><div class="label">Watch out &mdash; the card won't show in One Leaf Transactions on its own</div><p>Link it manually or it never reaches the contract:</p></div>
+<div class="step"><div class="num">1</div><div class="body">Go to <b>One Leaf Transactions &rarr; New</b>.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Payment <b>Type: Credit Card</b>.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Enter the amount (e.g. 6000).</div></div>
+<div class="step"><div class="num">4</div><div class="body"><b>Search and link the Offia Conversation</b> &mdash; the <b>most recent one is always correct</b>.</div></div>
+<div class="step"><div class="num">5</div><div class="body">Tap <b>Save</b>.</div></div>
+<div class="box checkpoint"><div class="label">Checkpoint</div><p>One Leaf Transactions shows all three records &mdash; e.g. $1,000 check (down), $5,000 check (completion), $6,000 credit card (completion) &mdash; totaling the contract amount.</p></div>
+</div>
+
+<div class="checklist">
+<h3>Part 2 &mdash; Quick Reference</h3>
+<ol>
+<li>Opportunity &rarr; Related &rarr; One Leaf Transactions.</li>
+<li>Check down payment &rarr; check the box &rarr; Save.</li>
+<li>Check balance &rarr; leave box unchecked &rarr; Save.</li>
+<li>Credit card &rarr; Send Payment Link &rarr; $0 for completion (or a down-payment amount to charge now).</li>
+<li><b>Manually add the card:</b> One Leaf Transactions &rarr; New &rarr; Credit Card &rarr; amount &rarr; link most recent Offia Conversation &rarr; Save.</li>
+<li>Confirm all records appear and total correctly.</li>
+</ol>
+</div>
+</section>
+<section id="s3" class="sec">
+<h2>Part 3 &mdash; Sales Completion</h2>
+<div class="sub">Fill the required fields that drive the Leaf Filter Sales Completion bar. Intimidating once, easy fast.</div>
+
+<div class="card">
+<h3>The thresholds</h3>
+<div class="box checkpoint"><div class="label">Magic numbers</div><p><b>Non-Lowe's job: 86%</b> = everything done except the signed contract. &nbsp;<b>Lowe's job: 88%</b>. &nbsp;Signing the contract takes you to <b>100%</b>.</p></div>
+</div>
+
+<div class="card">
+<h3>Fill the fields</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>More &rarr; Edit</b> to open the editable fields.</div></div>
+<div class="step"><div class="num">2</div><div class="body"><b>All decision makers present</b> &mdash; Yes or No. (Only present or not &mdash; not who.)</div></div>
+<div class="step"><div class="num">3</div><div class="body"><b>Down Payment Amount</b> &mdash; required. Enter what you took (e.g. 1000).</div></div>
+<div class="step"><div class="num">4</div><div class="body"><b>Application Type</b> &mdash; required. Any financing = <b>Finance</b>. None = <b>Cash</b>. (Cash just means "not financing.")</div></div>
+<div class="step"><div class="num">5</div><div class="body"><b>Estimated arrival window</b> &mdash; required. <b>Start:</b> a 9 or 11 AM appointment can start today; anything later, tomorrow. <b>Completion:</b> one week forward.</div></div>
+<div class="step"><div class="num">6</div><div class="body"><b>Down Payment Type</b> &mdash; required (e.g. Check). No down payment? Still select <b>No Down Payment</b>.</div></div>
+<div class="step"><div class="num">7</div><div class="body"><b>Home Year Built</b> &mdash; required on <b>Lowe's</b> jobs.</div></div>
+<div class="step"><div class="num">8</div><div class="body"><b>LSWP</b> (Lead Safe Working Practices) &mdash; generally blank. For pre-1978 homes answer based on scope. Required with Lowe's.</div></div>
+<div class="step"><div class="num">9</div><div class="body"><b>Rider Rescission</b> &mdash; can be left blank.</div></div>
+<div class="step"><div class="num">10</div><div class="body">Tap <b>Save</b>.</div></div>
+<div class="script">"We could get this started and finished as soon as tomorrow, or at the latest seven days out. Once you sign, the system lets me lock the exact date."</div>
+<div class="box watchout"><div class="label">Watch out &mdash; payment info is NOT part of the completion %</div><p>You can hit 86%/88% with no payment showing. Don't stop there &mdash; confirm your One Leaf Transactions records flowed through. You wouldn't sign a contract with no payment on it; neither should your customer.</p></div>
+<div class="box checkpoint"><div class="label">Checkpoint</div><p>Bar reads <b>86% (non-Lowe's)</b> or <b>88% (Lowe's)</b>, every required field filled, payments confirmed flowing.</p></div>
+</div>
+
+<div class="checklist">
+<h3>Part 3 &mdash; Quick Reference</h3>
+<ol>
+<li>More &rarr; Edit.</li>
+<li>All decision makers present &rarr; Yes/No.</li>
+<li>Down Payment Amount (required).</li>
+<li>Application Type &rarr; Finance or Cash.</li>
+<li>Estimated start (today/tomorrow) + completion (+1 week).</li>
+<li>Down Payment Type (or "No Down Payment").</li>
+<li>Home Year Built (Lowe's) + LSWP if pre-1978.</li>
+<li>Save &rarr; confirm 86% / 88% &rarr; confirm payments flowed.</li>
+</ol>
+</div>
+</section>
+<section id="s4" class="sec">
+<h2>Part 4 &mdash; The Contract (DocuSign)</h2>
+<div class="sub">This is where reps lose deals by moving too fast. Slow down. Follow the order exactly.</div>
+
+<div class="card">
+<h3>Get into DocuSign</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>Initiate Contract</b>. The DocuSign rules screen opens.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Confirm parties: <b>customer on top, you on the bottom</b>.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Tap <b>Next &rarr; In Person &rarr; Next</b>.</div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; wrong email = stop now</div><p>If the customer's email is wrong, tap <b>Cancel</b>, go to the <b>person account</b>, fix the email, and restart. A bad email can blow up a DocuSign certificate dispute later.</p></div>
+</div>
+
+<div class="card">
+<h3>The signing sequence &mdash; Purple before Blue</h3>
+<div class="box watchout"><div class="label">Watch out &mdash; "Proceed to Buyer" too early kills the contract</div><p>Proceed to the buyer before <b>you</b> sign and the buyer signs but the rep never does. The contract never shows complete, and you'll chase it forever.</p></div>
+<div class="box why"><div class="label">The rule</div><p><b>Purple before Blue.</b> Keep tapping the purple action before the blue one <b>until you hit a blank white screen for about 10 seconds</b>.</p></div>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>Continue</b>. The contract loads.</div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; never check "Mobile Friendly"</div><p>It makes the contract ugly and throws weird errors. Leave it off.</p></div>
+<div class="step"><div class="num">2</div><div class="body">Walk the customer through it: name, job number, date, address, phone, email, scope, warranty, "price includes all labor and taxes," then your <b>sizes and style notes</b>. Show them how you sign so they sign the same way.</div></div>
+<div class="step"><div class="num">3</div><div class="body"><b>License states (CA, others):</b> enter your <b>CSLB registration number</b>. Once entered, it carries everywhere else.</div></div>
+<div class="step"><div class="num">4</div><div class="body">Review the <b>price and payment breakdown</b> &mdash; down payment in bold, then completion payments.</div></div>
+</div>
+
+<div class="card">
+<h3>Rep signs first</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>Next, tap, Next, tap, Finish</b> &mdash; and hit <b>FINISH up top</b>.</div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; Finish, not Proceed to Buyer</div><p>If you don't hit <b>Finish</b> up top and instead proceed to the buyer, your signature won't count and you start the whole contract over.</p></div>
+<div class="step"><div class="num">2</div><div class="body">Wait at the blank white screen ~<b>15 seconds</b>. Now you've earned <b>Proceed to Buyer</b>. <b>Do not tap "Done."</b> Tap <b>Continue</b>.</div></div>
+</div>
+
+<div class="card">
+<h3>Customer signs</h3>
+<div class="step"><div class="num">1</div><div class="body">For a tech-challenged customer: tap <b>Next</b> for them, open the first <b>initial</b> form, show them <b>draw initials</b> or <b>Select Style</b> to adopt initials, then tap through.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Let them sign the way you signed. Tap <b>Next</b> through the rest.</div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; do NOT let them tap "Done" before "Finish"</div><p>Watch their fingers like a hawk. If they tap <b>Done</b> first, you start over. They must tap <b>Finish</b>.</p></div>
+<div class="step"><div class="num">3</div><div class="body">Optionally update email or Bluetooth-print; usually just email. Tap <b>Continue</b>.</div></div>
+<div class="step"><div class="num">4</div><div class="body"><b>Get completely out of the screen, see white, wait ~5 seconds, then tap Done.</b></div></div>
+<div class="step"><div class="num">5</div><div class="body">Give DocuSign a couple seconds, then <b>pull down to refresh</b> &rarr; it should read <b>100%</b>.</div></div>
+<div class="box checkpoint"><div class="label">Checkpoint</div><p>Rep signed via <b>Finish</b> (top), customer signed via <b>Finish</b> (not Done), opportunity refreshes to <b>100%</b>.</p></div>
+</div>
+
+<div class="checklist">
+<h3>Part 4 &mdash; Quick Reference</h3>
+<ol>
+<li>Initiate Contract &rarr; confirm parties (customer top, you bottom).</li>
+<li>Bad email? Cancel &rarr; fix on person account &rarr; restart.</li>
+<li>Next &rarr; In Person &rarr; Next.</li>
+<li><b>Purple before Blue</b> until blank white screen (~10 sec).</li>
+<li>Continue &rarr; never check Mobile Friendly.</li>
+<li>Walk customer through scope + notes + price + payment breakdown.</li>
+<li>License states: enter CSLB number.</li>
+<li>Rep signs &rarr; <b>FINISH up top</b> (not Proceed to Buyer).</li>
+<li>White screen ~15 sec &rarr; Proceed to Buyer &rarr; Continue (don't tap Done).</li>
+<li>Customer signs &rarr; <b>FINISH before Done</b> (watch their fingers).</li>
+<li>Exit fully &rarr; see white &rarr; wait ~5 sec &rarr; Done.</li>
+<li>Refresh &rarr; 100%.</li>
+</ol>
+</div>
+</section>
+<section id="s5" class="sec">
+<h2>Part 5 &mdash; After the Sale</h2>
+<div class="sub">Contract signed, 100%. Three things left: result it, book the install, hand off the paperwork.</div>
+
+<div class="card">
+<h3>1. Result it as a sale</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>More &rarr; Edit</b>.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Scroll to <b>Opportunity Stage</b>.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Mark it as a <b>Sale</b> &rarr; <b>Save</b>.</div></div>
+<div class="box watchout"><div class="label">Watch out &mdash; it does NOT auto-move to Sale</div><p>Set the stage yourself. Only pick the normal stages you already use &mdash; "cancel the appointment" and other options throw errors.</p></div>
+</div>
+
+<div class="card">
+<h3>2. Book the install</h3>
+<div class="step"><div class="num">1</div><div class="body">Tap <b>Related</b>. Check the <b>Order</b> count &mdash; <b>0</b> means refresh; <b>1</b> means good.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Tap <b>View More &rarr; Work Orders</b>.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Tap <b>Install Appointment</b>.</div></div>
+<div class="step"><div class="num">4</div><div class="body">Tap <b>Book Appointment &rarr; Get Appointments</b>.</div></div>
+<div class="step"><div class="num">5</div><div class="body">Wait for the <b>golden appointments</b> &mdash; the ideal, soonest slots, paired to the fastest installer (same-day may appear).</div></div>
+<div class="step"><div class="num">6</div><div class="body">Tap the appointment you want &rarr; scheduled.</div></div>
+<div class="step"><div class="num">7</div><div class="body">Return to the opportunity via the link.</div></div>
+<div class="box why"><div class="label">Why this matters &mdash; terminology</div><p>A <b>Service Appointment</b> is any appointment, including the rep's sales call. <b>Work Orders</b> is specifically where the <b>install</b> is scheduled. Don't confuse the two.</p></div>
+</div>
+
+<div class="card">
+<h3>3. Photos and the leave-behind</h3>
+<div class="step"><div class="num">1</div><div class="body">Open <b>Company Cam</b>. The project is assigned to you, shows as the <b>most recent project</b>, and locates nearby if location is on.</div></div>
+<div class="step"><div class="num">2</div><div class="body">Upload the <b>order forms</b> plus <b>6 or more photos</b> walking the house.</div></div>
+<div class="step"><div class="num">3</div><div class="body">Hand the customer the <b>leave-behind</b>, have them sign it, take a picture, upload that too.</div></div>
+<div class="box why"><div class="label">Why this matters &mdash; the leave-behind carries the install date</div><p>Most customers get no paper contract, and the <b>DocuSign contract does not show the actual install date</b>. The leave-behind shows payment type, personal info, and the <b>exact install date</b> &mdash; so it's the document that confirms the date and how they're paying.</p></div>
+<div class="box protip"><div class="label">Pro tip &mdash; changing the install date later</div><p>Once booked, treat the date as locked and <b>deflect changes to the Install Manager</b> &mdash; it routes through an approval process. Business as usual.</p></div>
+<div class="box watchout"><div class="label">Watch out &mdash; there is no offline mode</div><p>No function works without a connection, and you can't move a deal to a sale without the DocuSign contract. If the home has no signal, pair to the customer's Wi-Fi or relocate. There's no workaround.</p></div>
+<div class="box checkpoint"><div class="label">Checkpoint</div><p>Stage = Sale, install booked on a golden appointment, photos + order forms + signed leave-behind uploaded to Company Cam.</p></div>
+</div>
+
+<div class="checklist">
+<h3>Part 5 &mdash; Quick Reference</h3>
+<ol>
+<li>More &rarr; Edit &rarr; Opportunity Stage &rarr; <b>Sale</b> &rarr; Save.</li>
+<li>Related &rarr; Order (0 = refresh, 1 = good) &rarr; View More &rarr; <b>Work Orders</b>.</li>
+<li>Install Appointment &rarr; Book Appointment &rarr; Get Appointments &rarr; pick a <b>golden</b> slot.</li>
+<li>Back to opportunity.</li>
+<li>Company Cam: order forms + 6+ photos.</li>
+<li>Customer signs <b>leave-behind</b> &rarr; photo &rarr; upload (carries the real install date).</li>
+</ol>
+</div>
+</section>
+<div class="footer">Sales Rep Field Guide &mdash; tap a tab above to jump between parts.</div>
+</div>
+<script>
+function go(id,btn){
+  document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('active')});
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(function(b){b.classList.remove('on')});
+  if(btn){btn.classList.add('on')}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
+```
+
+That's the clean, distributable version — all three names live (Avalara, Versatile, Offia Conversations), all yellow flags gone, and the footer simplified. Save as `Salesforce_Rep_Guide.html` and it's ready for the 20 managers.
